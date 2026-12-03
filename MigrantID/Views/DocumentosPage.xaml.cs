@@ -1,5 +1,7 @@
 
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using MigrantID.Models;
 using MigrantID.Services;
@@ -11,23 +13,96 @@ public partial class DocumentosPage : ContentPage
     private readonly MigrantIDService _servicio =
         MigrantIDService.Instancia;
 
+    private readonly ObservableCollection<Documento>
+        _documentosFiltrados = new();
+
+    private string _busquedaActual = string.Empty;
+    private string _tipoSeleccionado = "Todos los tipos";
+    private string _estadoSeleccionado = "Todos los estados";
+
     public DocumentosPage()
     {
         InitializeComponent();
+
+        DocumentosCollection.ItemsSource =
+            _documentosFiltrados;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        CargarDocumentos();
+
+        await _servicio.InicializarAsync();
+
+        AplicarFiltros();
     }
 
-    private void CargarDocumentos()
+    private void OnBuscarTextChanged(
+        object? sender, TextChangedEventArgs e)
     {
-        var documentos = _servicio.ObtenerDocumentos();
+        _busquedaActual =
+            e.NewTextValue?.Trim() ?? string.Empty;
 
-        DocumentosCollection.ItemsSource = null;
-        DocumentosCollection.ItemsSource = documentos;
+        AplicarFiltros();
+    }
+
+    private void OnTipoSeleccionado(
+        object? sender, EventArgs e)
+    {
+        if (sender is Picker picker)
+        {
+            _tipoSeleccionado =
+                picker.SelectedItem?.ToString()
+                ?? "Todos los tipos";
+
+            AplicarFiltros();
+        }
+    }
+
+    private void OnEstadoSeleccionado(
+        object? sender, EventArgs e)
+    {
+        if (sender is Picker picker)
+        {
+            _estadoSeleccionado =
+                picker.SelectedItem?.ToString()
+                ?? "Todos los estados";
+
+            AplicarFiltros();
+        }
+    }
+
+    private void AplicarFiltros()
+    {
+        IEnumerable<Documento> documentos =
+            _servicio.ObtenerDocumentos();
+
+        if (!string.IsNullOrWhiteSpace(_busquedaActual))
+        {
+            documentos = documentos.Where(
+                x => x.NumeroDocumento.Contains(
+                    _busquedaActual,
+                    StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (_tipoSeleccionado != "Todos los tipos")
+        {
+            documentos = documentos.Where(
+                x => x.TipoDocumento == _tipoSeleccionado);
+        }
+
+        if (_estadoSeleccionado != "Todos los estados")
+        {
+            documentos = documentos.Where(
+                x => x.Estado == _estadoSeleccionado);
+        }
+
+        _documentosFiltrados.Clear();
+
+        foreach (var documento in documentos)
+        {
+            _documentosFiltrados.Add(documento);
+        }
     }
 
     private async void OnAgregarClicked(
@@ -96,11 +171,12 @@ public partial class DocumentosPage : ContentPage
         }
 
         bool eliminado =
-            _servicio.EliminarDocumento(documento.IdDocumento);
+            await _servicio.EliminarDocumentoAsync(
+                documento.IdDocumento);
 
         if (eliminado)
         {
-            CargarDocumentos();
+            AplicarFiltros();
 
             await DisplayAlertAsync(
                 "Documento eliminado",

@@ -18,9 +18,11 @@ public partial class UsuariosPage : ContentPage
         UsuariosCollection.ItemsSource = _servicio.Usuarios;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        await _servicio.InicializarAsync();
 
         CargarUsuarios();
     }
@@ -90,7 +92,8 @@ public partial class UsuariosPage : ContentPage
         }
 
         bool eliminado =
-            _servicio.EliminarUsuario(usuario.IdUsuario);
+            await _servicio.EliminarUsuarioAsync(
+                usuario.IdUsuario);
 
         if (eliminado)
         {

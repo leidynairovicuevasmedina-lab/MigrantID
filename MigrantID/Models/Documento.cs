@@ -1,20 +1,53 @@
 ﻿
-namespace MigrantID.Models
+using System;
+using SQLite;
+
+namespace MigrantID.Models;
+
+[SQLite.Table("Documentos")]
+public class Documento
 {
-    public class Documento
+    [PrimaryKey, AutoIncrement]
+    public int IdDocumento { get; set; }
+
+    public string TipoDocumento { get; set; } = string.Empty;
+
+    [Unique]
+    public string NumeroDocumento { get; set; } = string.Empty;
+
+    public string PaisEmision { get; set; } = string.Empty;
+
+    public DateTime FechaEmision { get; set; }
+
+    public DateTime FechaVencimiento { get; set; }
+
+    public string Estado { get; set; } = "En revisión";
+
+    [Ignore]
+    public int DiasParaVencer =>
+        (FechaVencimiento.Date - DateTime.Today).Days;
+
+    [Ignore]
+    public string AlertaVencimiento
     {
-        public int IdDocumento { get; set; }
+        get
+        {
+            if (DiasParaVencer < 0)
+            {
+                return "Documento vencido";
+            }
 
-        public string TipoDocumento { get; set; } = string.Empty;
+            if (DiasParaVencer == 0)
+            {
+                return "Vence hoy";
+            }
 
-        public string NumeroDocumento { get; set; } = string.Empty;
+            if (DiasParaVencer <= 30)
+            {
+                return $"Próximo a vencer: {DiasParaVencer} días";
+            }
 
-        public string PaisEmision { get; set; } = string.Empty;
-
-        public DateTime FechaEmision { get; set; }
-
-        public DateTime FechaVencimiento { get; set; }
-
-        public string Estado { get; set; } = "En revisión";
+            return $"Faltan {DiasParaVencer} días para vencer";
+        }
     }
 }

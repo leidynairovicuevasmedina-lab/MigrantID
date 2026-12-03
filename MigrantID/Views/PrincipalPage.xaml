@@ -10,332 +10,197 @@
     <ScrollView>
 
         <VerticalStackLayout
-            Padding="20,22,20,32"
-            Spacing="19">
+            Padding="20,22,20,30"
+            Spacing="18">
 
-            
-            <Grid
-                ColumnDefinitions="Auto,*,Auto"
-                ColumnSpacing="12">
+            <Image
+                Source="migrantid_logo.png"
+                HeightRequest="110"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
 
-                <Border
-                    BackgroundColor="#432663"
-                    StrokeThickness="0"
-                    WidthRequest="52"
-                    HeightRequest="52">
+            <Label
+                Text="Bienvenido a MigrantID"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="#432663"
+                HorizontalTextAlignment="Center" />
 
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="15"/>
-                    </Border.StrokeShape>
+            <Label
+                Text="Sistema de gestión de información migratoria"
+                FontSize="14"
+                TextColor="#736F7D"
+                HorizontalTextAlignment="Center" />
 
-                    <Grid>
-
-                        <Ellipse
-                            Stroke="White"
-                            Fill="Transparent"
-                            StrokeThickness="2"
-                            WidthRequest="27"
-                            HeightRequest="27"/>
-
-                        <Ellipse
-                            Stroke="White"
-                            Fill="Transparent"
-                            StrokeThickness="1.5"
-                            WidthRequest="13"
-                            HeightRequest="27"/>
-
-                        <Line
-                            X1="0"
-                            Y1="13"
-                            X2="27"
-                            Y2="13"
-                            Stroke="White"
-                            StrokeThickness="1.5"
-                            WidthRequest="27"
-                            HeightRequest="27"/>
-
-                    </Grid>
-
-                </Border>
-
-                <VerticalStackLayout
-                    Grid.Column="1"
-                    VerticalOptions="Center"
-                    Spacing="3">
-
-                    <Label
-                        Text="MigrantID RD"
-                        FontSize="21"
-                        FontAttributes="Bold"
-                        TextColor="#352B54"/>
-
-                    <Label
-                        Text="Centro de gestión migratoria"
-                        FontSize="12"
-                        TextColor="#817A8D"/>
-
-                </VerticalStackLayout>
-
-                <Border
-                    Grid.Column="2"
-                    BackgroundColor="#E4F4F0"
-                    StrokeThickness="0"
-                    Padding="9"
-                    VerticalOptions="Center">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12"/>
-                    </Border.StrokeShape>
-
-                    <Path
-                        Data="M12,2 L20,6 L20,12 C20,17 16,20 12,22 C8,20 4,17 4,12 L4,6 Z M8,12 L11,15 L16,9"
-                        Stroke="#14857D"
-                        StrokeThickness="2"
-                        StrokeLineCap="Round"
-                        StrokeLineJoin="Round"
-                        Fill="Transparent"
-                        WidthRequest="24"
-                        HeightRequest="24"
-                        Aspect="Uniform"/>
-
-                </Border>
-
-            </Grid>
-
-            
             <Border
                 BackgroundColor="#432663"
                 StrokeThickness="0"
-                Padding="23">
+                Padding="20">
 
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="22"/>
+                    <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
 
-                <VerticalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="8">
 
                     <Label
-                        Text="PANEL DE CONTROL"
-                        FontSize="11"
+                        Text="Panel de control"
+                        FontSize="21"
                         FontAttributes="Bold"
-                        CharacterSpacing="2"
-                        TextColor="#D9BCF5"/>
+                        TextColor="White" />
 
                     <Label
-                        Text="Bienvenido a MigrantID"
-                        FontSize="25"
-                        FontAttributes="Bold"
-                        TextColor="White"/>
-
-                    <Label
-                        Text="Información organizada y accesible desde un solo lugar."
+                        Text="Resumen general de los registros de MigrantID."
                         FontSize="14"
-                        TextColor="#E9E0F1"
-                        LineBreakMode="WordWrap"/>
-
-                    <BoxView
-                        HeightRequest="4"
-                        WidthRequest="55"
-                        Color="#D6A347"
-                        HorizontalOptions="Start"
-                        Margin="0,5,0,0"/>
+                        TextColor="#E9E0F1" />
 
                 </VerticalStackLayout>
 
             </Border>
 
-            
-            <Grid ColumnDefinitions="*,Auto">
+            <Label
+                Text="Resumen de registros"
+                FontSize="19"
+                FontAttributes="Bold"
+                TextColor="#352B54" />
 
-                <Label
-                    Text="Resumen general"
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    TextColor="#352B54"/>
-
-                <Label
-                    Grid.Column="1"
-                    Text="Registros en memoria"
-                    FontSize="11"
-                    TextColor="#817A8D"
-                    VerticalOptions="Center"/>
-
-            </Grid>
-
-            
             <Grid
                 ColumnDefinitions="*,*"
                 RowDefinitions="Auto,Auto"
                 ColumnSpacing="12"
                 RowSpacing="12">
 
-                
                 <Border
                     Grid.Row="0"
                     Grid.Column="0"
                     BackgroundColor="White"
-                    Stroke="#EBE7F0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    Stroke="#E5DDF0"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="9">
+                    <VerticalStackLayout Spacing="8">
 
-                        <Path
-                            Data="M6,2 L15,2 L20,7 L20,22 L6,22 Z M15,2 L15,7 L20,7 M9,12 L17,12 M9,16 L17,16"
-                            Stroke="#6742A3"
-                            StrokeThickness="2"
-                            StrokeLineCap="Round"
-                            StrokeLineJoin="Round"
-                            Fill="Transparent"
-                            WidthRequest="27"
-                            HeightRequest="27"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                        <Label
+                            Text="Documentos"
+                            FontSize="14"
+                            TextColor="#6742A3" />
 
                         <Label
                             x:Name="ContadorDocumentos"
                             Text="0"
-                            FontSize="28"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#352B54" />
 
                         <Label
-                            Text="Documentos"
+                            Text="Registrados"
                             FontSize="12"
-                            TextColor="#736F7D"/>
+                            TextColor="#736F7D" />
 
                     </VerticalStackLayout>
 
                 </Border>
 
-                
                 <Border
                     Grid.Row="0"
                     Grid.Column="1"
                     BackgroundColor="White"
-                    Stroke="#EBE7F0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    Stroke="#E5DDF0"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="9">
+                    <VerticalStackLayout Spacing="8">
 
-                        <Path
-                            Data="M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 C4,16 8,14 12,14 C16,14 20,16 20,21"
-                            Stroke="#14857D"
-                            StrokeThickness="2"
-                            StrokeLineCap="Round"
-                            StrokeLineJoin="Round"
-                            Fill="Transparent"
-                            WidthRequest="27"
-                            HeightRequest="27"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                        <Label
+                            Text="Usuarios"
+                            FontSize="14"
+                            TextColor="#14857D" />
 
                         <Label
                             x:Name="ContadorUsuarios"
                             Text="0"
-                            FontSize="28"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#352B54" />
 
                         <Label
-                            Text="Usuarios"
+                            Text="Registrados"
                             FontSize="12"
-                            TextColor="#736F7D"/>
+                            TextColor="#736F7D" />
 
                     </VerticalStackLayout>
 
                 </Border>
 
-                
                 <Border
                     Grid.Row="1"
                     Grid.Column="0"
                     BackgroundColor="White"
-                    Stroke="#EBE7F0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    Stroke="#E5DDF0"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="9">
+                    <VerticalStackLayout Spacing="8">
 
-                        <Path
-                            Data="M12,2 L20,6 L20,12 C20,17 16,20 12,22 C8,20 4,17 4,12 L4,6 Z M8,12 L11,15 L16,9"
-                            Stroke="#2F5F8E"
-                            StrokeThickness="2"
-                            StrokeLineCap="Round"
-                            StrokeLineJoin="Round"
-                            Fill="Transparent"
-                            WidthRequest="27"
-                            HeightRequest="27"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                        <Label
+                            Text="Verificaciones"
+                            FontSize="14"
+                            TextColor="#2F5F8E" />
 
                         <Label
                             x:Name="ContadorVerificaciones"
                             Text="0"
-                            FontSize="28"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#352B54" />
 
                         <Label
-                            Text="Verificaciones"
+                            Text="Realizadas"
                             FontSize="12"
-                            TextColor="#736F7D"/>
+                            TextColor="#736F7D" />
 
                     </VerticalStackLayout>
 
                 </Border>
 
-                
                 <Border
                     Grid.Row="1"
                     Grid.Column="1"
                     BackgroundColor="White"
-                    Stroke="#EBE7F0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    Stroke="#E5DDF0"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="9">
+                    <VerticalStackLayout Spacing="8">
 
-                        <Path
-                            Data="M4,4 L20,4 L20,18 L9,18 L4,22 Z M8,9 L16,9 M8,13 L14,13"
-                            Stroke="#A7792F"
-                            StrokeThickness="2"
-                            StrokeLineCap="Round"
-                            StrokeLineJoin="Round"
-                            Fill="Transparent"
-                            WidthRequest="27"
-                            HeightRequest="27"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                        <Label
+                            Text="Solicitudes"
+                            FontSize="14"
+                            TextColor="#A7792F" />
 
                         <Label
                             x:Name="ContadorSolicitudes"
                             Text="0"
-                            FontSize="28"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#352B54" />
 
                         <Label
-                            Text="Solicitudes"
+                            Text="Registradas"
                             FontSize="12"
-                            TextColor="#736F7D"/>
+                            TextColor="#736F7D" />
 
                     </VerticalStackLayout>
 
@@ -343,195 +208,125 @@
 
             </Grid>
 
-            
             <Label
-                Text="Accesos rápidos"
-                FontSize="20"
+                Text="Estado de vencimiento"
+                FontSize="19"
                 FontAttributes="Bold"
-                TextColor="#352B54"/>
+                TextColor="#352B54"
+                Margin="0,8,0,0" />
 
-            
+            <Label
+                Text="Seguimiento de documentos según su fecha de vencimiento."
+                FontSize="13"
+                TextColor="#736F7D" />
+
             <Grid
                 ColumnDefinitions="*,*"
                 RowDefinitions="Auto,Auto"
                 ColumnSpacing="12"
                 RowSpacing="12">
 
-                
                 <Border
                     Grid.Row="0"
                     Grid.Column="0"
-                    BackgroundColor="White"
-                    Stroke="#E5DDF0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    BackgroundColor="#FFF1F1"
+                    Stroke="#F0C6C6"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="12">
-
-                        <Path
-                            Data="M6,2 L15,2 L20,7 L20,22 L6,22 Z M15,2 L15,7 L20,7 M9,12 L17,12"
-                            Stroke="#6742A3"
-                            StrokeThickness="2"
-                            Fill="Transparent"
-                            WidthRequest="28"
-                            HeightRequest="28"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                    <VerticalStackLayout Spacing="8">
 
                         <Label
-                            Text="Documentos"
-                            FontSize="16"
+                            Text="Vencidos"
+                            FontSize="14"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#B42318" />
 
-                        <Button
-                            Text="ABRIR"
-                            BackgroundColor="#6742A3"
-                            TextColor="White"
-                            HeightRequest="43"
-                            CornerRadius="11"
-                            FontSize="12"
+                        <Label
+                            x:Name="ContadorVencidos"
+                            Text="0"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            Clicked="OnDocumentosClicked"/>
+                            TextColor="#B42318" />
+
+                        <Label
+                            Text="Fecha superada"
+                            FontSize="12"
+                            TextColor="#8F5555" />
 
                     </VerticalStackLayout>
 
                 </Border>
 
-               
                 <Border
                     Grid.Row="0"
                     Grid.Column="1"
-                    BackgroundColor="White"
-                    Stroke="#E5DDF0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    BackgroundColor="#FFF7E9"
+                    Stroke="#F0DEB7"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="12">
-
-                        <Path
-                            Data="M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 C4,16 8,14 12,14 C16,14 20,16 20,21"
-                            Stroke="#14857D"
-                            StrokeThickness="2"
-                            Fill="Transparent"
-                            WidthRequest="28"
-                            HeightRequest="28"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                    <VerticalStackLayout Spacing="8">
 
                         <Label
-                            Text="Usuarios"
-                            FontSize="16"
+                            Text="Próximos a vencer"
+                            FontSize="14"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#A7792F" />
 
-                        <Button
-                            Text="ABRIR"
-                            BackgroundColor="#14857D"
-                            TextColor="White"
-                            HeightRequest="43"
-                            CornerRadius="11"
-                            FontSize="12"
+                        <Label
+                            x:Name="ContadorProximos"
+                            Text="0"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            Clicked="OnUsuariosClicked"/>
+                            TextColor="#A7792F" />
+
+                        <Label
+                            Text="Entre 0 y 30 días"
+                            FontSize="12"
+                            TextColor="#8A754A" />
 
                     </VerticalStackLayout>
 
                 </Border>
 
-                
                 <Border
                     Grid.Row="1"
                     Grid.Column="0"
-                    BackgroundColor="White"
-                    Stroke="#E5DDF0"
-                    StrokeThickness="1"
-                    Padding="15">
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="#EAF7F3"
+                    Stroke="#C6E7DC"
+                    Padding="18">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
+                        <RoundRectangle CornerRadius="14" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="12">
-
-                        <Path
-                            Data="M12,2 L20,6 L20,12 C20,17 16,20 12,22 C8,20 4,17 4,12 L4,6 Z M8,12 L11,15 L16,9"
-                            Stroke="#2F5F8E"
-                            StrokeThickness="2"
-                            Fill="Transparent"
-                            WidthRequest="28"
-                            HeightRequest="28"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                    <VerticalStackLayout Spacing="8">
 
                         <Label
-                            Text="Verificaciones"
-                            FontSize="15"
+                            Text="Vigentes por fecha"
+                            FontSize="14"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
-
-                        <Button
-                            Text="ABRIR"
-                            BackgroundColor="#2F5F8E"
-                            TextColor="White"
-                            HeightRequest="43"
-                            CornerRadius="11"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            Clicked="OnVerificacionesClicked"/>
-
-                    </VerticalStackLayout>
-
-                </Border>
-
-                
-                <Border
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    BackgroundColor="White"
-                    Stroke="#E5DDF0"
-                    StrokeThickness="1"
-                    Padding="15">
-
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="17"/>
-                    </Border.StrokeShape>
-
-                    <VerticalStackLayout Spacing="12">
-
-                        <Path
-                            Data="M4,4 L20,4 L20,18 L9,18 L4,22 Z M8,9 L16,9 M8,13 L14,13"
-                            Stroke="#A7792F"
-                            StrokeThickness="2"
-                            Fill="Transparent"
-                            WidthRequest="28"
-                            HeightRequest="28"
-                            HorizontalOptions="Start"
-                            Aspect="Uniform"/>
+                            TextColor="#14857D" />
 
                         <Label
-                            Text="Solicitudes"
-                            FontSize="16"
+                            x:Name="ContadorVigentes"
+                            Text="0"
+                            FontSize="30"
                             FontAttributes="Bold"
-                            TextColor="#352B54"/>
+                            TextColor="#14857D" />
 
-                        <Button
-                            Text="ABRIR"
-                            BackgroundColor="#A7792F"
-                            TextColor="White"
-                            HeightRequest="43"
-                            CornerRadius="11"
+                        <Label
+                            Text="Más de 30 días de vigencia restante"
                             FontSize="12"
-                            FontAttributes="Bold"
-                            Clicked="OnSolicitudesClicked"/>
+                            TextColor="#527D72" />
 
                     </VerticalStackLayout>
 
@@ -539,13 +334,12 @@
 
             </Grid>
 
-            
             <Label
-                Text="MigrantID RD | Gestión migratoria"
-                FontSize="11"
-                TextColor="#817A8D"
+                Text="Utiliza el menú lateral para acceder a los módulos de la aplicación."
+                FontSize="13"
+                TextColor="#736F7D"
                 HorizontalTextAlignment="Center"
-                Margin="0,10,0,0"/>
+                Margin="0,12,0,0" />
 
         </VerticalStackLayout>
 

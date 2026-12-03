@@ -19,9 +19,11 @@ public partial class VerificacionesPage : ContentPage
             _servicio.Verificaciones;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        await _servicio.InicializarAsync();
 
         VerificacionesCollection.ItemsSource =
             _servicio.Verificaciones;
@@ -86,8 +88,11 @@ public partial class VerificacionesPage : ContentPage
             return;
         }
 
-        if (_servicio.EliminarVerificacion(
-            verificacion.IdVerificacion))
+        bool eliminado =
+            await _servicio.EliminarVerificacionAsync(
+                verificacion.IdVerificacion);
+
+        if (eliminado)
         {
             await DisplayAlertAsync(
                 "Verificación eliminada",

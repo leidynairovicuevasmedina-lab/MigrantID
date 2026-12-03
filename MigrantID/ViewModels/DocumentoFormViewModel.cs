@@ -1,8 +1,12 @@
 ﻿
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MigrantID.Models;
 using MigrantID.Services;
+using SQLite;
 
 namespace MigrantID.ViewModels;
 
@@ -11,7 +15,14 @@ public partial class DocumentoFormViewModel : ObservableObject
     private readonly MigrantIDService _servicio =
         MigrantIDService.Instancia;
 
-    
+    private bool _modoEditar;
+
+    public bool ModoEditar
+    {
+        get => _modoEditar;
+        set => SetProperty(ref _modoEditar, value);
+    }
+
     [ObservableProperty]
     private string titulo = "Registrar documento";
 
@@ -34,8 +45,6 @@ public partial class DocumentoFormViewModel : ObservableObject
     [ObservableProperty]
     private string? estado = "En revisión";
 
-    
-
     [ObservableProperty]
     private string tipoDocumentoError = string.Empty;
 
@@ -54,7 +63,6 @@ public partial class DocumentoFormViewModel : ObservableObject
     [ObservableProperty]
     private string estadoError = string.Empty;
 
-    
     public string[] TiposDocumento { get; } =
     {
         "Pasaporte",
@@ -92,7 +100,6 @@ public partial class DocumentoFormViewModel : ObservableObject
         "Vencido"
     };
 
-   
     partial void OnTipoDocumentoChanged(string? value)
     {
         TipoDocumentoError = string.Empty;
@@ -124,7 +131,6 @@ public partial class DocumentoFormViewModel : ObservableObject
         EstadoError = string.Empty;
     }
 
-    
     public void CargarDocumentoEnEdicion()
     {
         Documento? documento =
@@ -136,7 +142,9 @@ public partial class DocumentoFormViewModel : ObservableObject
             return;
         }
 
+        ModoEditar = true;
         Titulo = "Editar documento";
+
         TipoDocumento = documento.TipoDocumento;
         NumeroDocumento = documento.NumeroDocumento;
         PaisEmision = documento.PaisEmision;
@@ -147,7 +155,6 @@ public partial class DocumentoFormViewModel : ObservableObject
         LimpiarErrores();
     }
 
-   
     private bool ValidarFormulario()
     {
         LimpiarErrores();
@@ -199,34 +206,82 @@ public partial class DocumentoFormViewModel : ObservableObject
         }.All(string.IsNullOrEmpty);
     }
 
-    
     [RelayCommand]
     private async Task GuardarAsync()
     {
         if (!ValidarFormulario())
+        {
             return;
+        }
+
+        await _servicio.InicializarAsync();
 
         Documento? existente =
             _servicio.DocumentoEnEdicion;
 
+        int idActual = existente?.IdDocumento ?? 0;
+
+        string numero = NumeroDocumento.Trim();
+
+        bool duplicado = _servicio.Documentos.Any(
+            x => x.IdDocumento != idActual &&
+                 string.Equals(
+                     x.NumeroDocumento,
+                     numero,
+                     StringComparison.OrdinalIgnoreCase));
+
+        if (duplicado)
+        {
+            NumeroDocumentoError =
+                "Ya existe un documento con este número.";
+
+            return;
+        }
+
         Documento documento = new()
         {
-            IdDocumento = existente?.IdDocumento ?? 0,
+            IdDocumento = idActual,
             TipoDocumento = TipoDocumento!,
-            NumeroDocumento = NumeroDocumento.Trim(),
+            NumeroDocumento = numero,
             PaisEmision = PaisEmision!,
             FechaEmision = FechaEmision,
             FechaVencimiento = FechaVencimiento,
             Estado = Estado!
         };
 
-        if (existente == null)
+        try
         {
-            _servicio.AgregarDocumento(documento);
+            if (existente == null)
+            {
+                await _servicio.AgregarDocumentoAsync(
+                    documento);
+            }
+            else
+            {
+                bool actualizado =
+                    await _servicio.ActualizarDocumentoAsync(
+                        documento);
+
+                if (!actualizado)
+                {
+                    await Shell.Current.DisplayAlertAsync(
+                        "Documento no encontrado",
+                        "No fue posible actualizar el documento.",
+                        "Aceptar");
+
+                    return;
+                }
+            }
         }
-        else
+        catch (SQLiteException ex)
+            when (ex.Message.Contains(
+                "UNIQUE",
+                StringComparison.OrdinalIgnoreCase))
         {
-            _servicio.ActualizarDocumento(documento);
+            NumeroDocumentoError =
+                "Ya existe un documento con este número.";
+
+            return;
         }
 
         _servicio.DocumentoEnEdicion = null;
@@ -244,7 +299,56 @@ public partial class DocumentoFormViewModel : ObservableObject
             "//documentos/lista-documentos");
     }
 
- 
+    [RelayCommand]
+    private async Task EliminarAsync()
+    {
+        Documento? documento =
+            _servicio.DocumentoEnEdicion;
+
+        if (!ModoEditar || documento == null)
+        {
+            return;
+        }
+
+        bool confirmar =
+            await Shell.Current.DisplayAlertAsync(
+                "Eliminar documento",
+                $"¿Deseas eliminar el documento {documento.NumeroDocumento}?",
+                "Sí, eliminar",
+                "Cancelar");
+
+        if (!confirmar)
+        {
+            return;
+        }
+
+        bool eliminado =
+            await _servicio.EliminarDocumentoAsync(
+                documento.IdDocumento);
+
+        if (!eliminado)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Documento no encontrado",
+                "No fue posible eliminar el documento.",
+                "Aceptar");
+
+            return;
+        }
+
+        _servicio.DocumentoEnEdicion = null;
+
+        await Shell.Current.DisplayAlertAsync(
+            "Documento eliminado",
+            "El documento fue eliminado correctamente.",
+            "Aceptar");
+
+        LimpiarFormulario();
+
+        await Shell.Current.GoToAsync(
+            "//documentos/lista-documentos");
+    }
+
     [RelayCommand]
     private async Task CancelarAsync()
     {
@@ -256,7 +360,6 @@ public partial class DocumentoFormViewModel : ObservableObject
             "//documentos/lista-documentos");
     }
 
-   
     private void LimpiarErrores()
     {
         TipoDocumentoError = string.Empty;
@@ -267,9 +370,10 @@ public partial class DocumentoFormViewModel : ObservableObject
         EstadoError = string.Empty;
     }
 
-   
     private void LimpiarFormulario()
     {
+        ModoEditar = false;
+
         Titulo = "Registrar documento";
         TipoDocumento = null;
         NumeroDocumento = string.Empty;

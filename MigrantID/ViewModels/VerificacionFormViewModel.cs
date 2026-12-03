@@ -30,15 +30,12 @@ public partial class VerificacionFormViewModel :
         "Requiere revisión"
     };
 
-    
-
     [ObservableProperty]
     private bool modoEditar;
 
     [ObservableProperty]
     private string tituloPagina = "Registrar verificación";
 
-    
     [ObservableProperty]
     private Documento? documentoSeleccionado;
 
@@ -51,7 +48,6 @@ public partial class VerificacionFormViewModel :
     [ObservableProperty]
     private string observacion = string.Empty;
 
-    
     [ObservableProperty]
     private string documentoError = string.Empty;
 
@@ -64,7 +60,6 @@ public partial class VerificacionFormViewModel :
     [ObservableProperty]
     private string observacionError = string.Empty;
 
-        
     partial void OnDocumentoSeleccionadoChanged(Documento? value)
     {
         DocumentoError = string.Empty;
@@ -85,11 +80,10 @@ public partial class VerificacionFormViewModel :
         ObservacionError = string.Empty;
     }
 
-
-    
     public void CargarFormulario()
     {
-        int? idSeleccionado = DocumentoSeleccionado?.IdDocumento;
+        int? idSeleccionado =
+            DocumentoSeleccionado?.IdDocumento;
 
         DocumentosDisponibles.Clear();
 
@@ -106,8 +100,6 @@ public partial class VerificacionFormViewModel :
         }
     }
 
-
-    
     public void ApplyQueryAttributes(
         IDictionary<string, object> query)
     {
@@ -130,8 +122,6 @@ public partial class VerificacionFormViewModel :
         PrepararNuevo();
     }
 
-
-    
     private void CargarDesde(Verificacion verificacion)
     {
         _idEditando = verificacion.IdVerificacion;
@@ -150,8 +140,6 @@ public partial class VerificacionFormViewModel :
         LimpiarErrores();
     }
 
-
-    
     private void PrepararNuevo()
     {
         _idEditando = 0;
@@ -167,8 +155,6 @@ public partial class VerificacionFormViewModel :
         LimpiarErrores();
     }
 
-
-    
     private void LimpiarErrores()
     {
         DocumentoError = string.Empty;
@@ -177,8 +163,6 @@ public partial class VerificacionFormViewModel :
         ObservacionError = string.Empty;
     }
 
-
-    
     private bool ValidarFormulario()
     {
         LimpiarErrores();
@@ -218,13 +202,15 @@ public partial class VerificacionFormViewModel :
         }.All(string.IsNullOrEmpty);
     }
 
-
-    
     [RelayCommand]
     private async Task GuardarAsync()
     {
+        await _servicio.InicializarAsync();
+
         if (!ValidarFormulario())
+        {
             return;
+        }
 
         if (ModoEditar &&
             _servicio.ObtenerVerificacionPorId(_idEditando) is null)
@@ -250,12 +236,19 @@ public partial class VerificacionFormViewModel :
 
         if (editar)
         {
-            if (!_servicio.ActualizarVerificacion(registro))
+            bool actualizado =
+                await _servicio.ActualizarVerificacionAsync(
+                    registro);
+
+            if (!actualizado)
+            {
                 return;
+            }
         }
         else
         {
-            _servicio.AgregarVerificacion(registro);
+            await _servicio.AgregarVerificacionAsync(
+                registro);
         }
 
         await Shell.Current.DisplayAlertAsync(
@@ -271,13 +264,13 @@ public partial class VerificacionFormViewModel :
             "//verificaciones/lista-verificaciones");
     }
 
-
-   
     [RelayCommand]
     private async Task EliminarAsync()
     {
-        if (!ModoEditar)
+        if (!ModoEditar || _idEditando <= 0)
+        {
             return;
+        }
 
         bool confirmar = await Shell.Current.DisplayAlertAsync(
             "Eliminar verificación",
@@ -286,9 +279,15 @@ public partial class VerificacionFormViewModel :
             "Cancelar");
 
         if (!confirmar)
+        {
             return;
+        }
 
-        if (!_servicio.EliminarVerificacion(_idEditando))
+        bool eliminado =
+            await _servicio.EliminarVerificacionAsync(
+                _idEditando);
+
+        if (!eliminado)
         {
             await Shell.Current.DisplayAlertAsync(
                 "No encontrada",
@@ -309,8 +308,6 @@ public partial class VerificacionFormViewModel :
             "//verificaciones/lista-verificaciones");
     }
 
-
-    
     [RelayCommand]
     private async Task CancelarAsync()
     {

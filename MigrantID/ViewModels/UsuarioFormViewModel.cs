@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using MigrantID.Models;
 using MigrantID.Services;
 using Microsoft.Maui.Controls;
+using SQLite;
 
 namespace MigrantID.ViewModels;
 
@@ -17,17 +18,14 @@ public partial class UsuarioFormViewModel :
     private readonly MigrantIDService _servicio =
         MigrantIDService.Instancia;
 
-  
     private int _idEditando;
 
-    
     [ObservableProperty]
     private bool modoEditar;
 
     [ObservableProperty]
     private string tituloPagina = "Registrar usuario";
 
-    
     [ObservableProperty]
     private string nombre = string.Empty;
 
@@ -37,7 +35,6 @@ public partial class UsuarioFormViewModel :
     [ObservableProperty]
     private string? rolSeleccionado;
 
-    
     [ObservableProperty]
     private string nombreError = string.Empty;
 
@@ -47,7 +44,6 @@ public partial class UsuarioFormViewModel :
     [ObservableProperty]
     private string rolError = string.Empty;
 
-
     public string[] RolesDisponibles { get; } =
     {
         "Usuario",
@@ -55,7 +51,6 @@ public partial class UsuarioFormViewModel :
         "Administrador"
     };
 
- 
     public void ApplyQueryAttributes(
         IDictionary<string, object> query)
     {
@@ -76,7 +71,6 @@ public partial class UsuarioFormViewModel :
         PrepararNuevoUsuario();
     }
 
-    
     private void CargarUsuario(Usuario usuario)
     {
         _idEditando = usuario.IdUsuario;
@@ -91,7 +85,6 @@ public partial class UsuarioFormViewModel :
         LimpiarErrores();
     }
 
-    
     private void PrepararNuevoUsuario()
     {
         _idEditando = 0;
@@ -102,7 +95,6 @@ public partial class UsuarioFormViewModel :
         LimpiarFormulario();
     }
 
-    
     private void ValidarNombre()
     {
         if (string.IsNullOrWhiteSpace(Nombre))
@@ -128,7 +120,6 @@ public partial class UsuarioFormViewModel :
         }
     }
 
-    
     private void ValidarCorreo()
     {
         if (string.IsNullOrWhiteSpace(Correo))
@@ -149,7 +140,6 @@ public partial class UsuarioFormViewModel :
         }
     }
 
-    
     private void ValidarRol()
     {
         if (string.IsNullOrWhiteSpace(RolSeleccionado))
@@ -162,7 +152,6 @@ public partial class UsuarioFormViewModel :
         }
     }
 
-    
     private bool ValidarFormulario()
     {
         ValidarNombre();
@@ -175,12 +164,30 @@ public partial class UsuarioFormViewModel :
             string.IsNullOrEmpty(RolError);
     }
 
-    
     [RelayCommand]
     private async Task GuardarAsync()
     {
         if (!ValidarFormulario())
         {
+            return;
+        }
+
+        await _servicio.InicializarAsync();
+
+        string correoIngresado = Correo.Trim();
+
+        bool duplicado = _servicio.Usuarios.Any(
+            x => x.IdUsuario != _idEditando &&
+                 string.Equals(
+                     x.Correo,
+                     correoIngresado,
+                     StringComparison.OrdinalIgnoreCase));
+
+        if (duplicado)
+        {
+            CorreoError =
+                "Ya existe un usuario con este correo.";
+
             return;
         }
 
@@ -203,16 +210,30 @@ public partial class UsuarioFormViewModel :
             {
                 IdUsuario = existente.IdUsuario,
                 Nombre = Nombre.Trim(),
-                Correo = Correo.Trim(),
+                Correo = correoIngresado,
                 Rol = RolSeleccionado!,
                 Activo = existente.Activo
             };
 
-            bool actualizado =
-                _servicio.ActualizarUsuario(usuarioActualizado);
-
-            if (!actualizado)
+            try
             {
+                bool actualizado =
+                    await _servicio.ActualizarUsuarioAsync(
+                        usuarioActualizado);
+
+                if (!actualizado)
+                {
+                    return;
+                }
+            }
+            catch (SQLiteException ex)
+                when (ex.Message.Contains(
+                    "UNIQUE",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                CorreoError =
+                    "Ya existe un usuario con este correo.";
+
                 return;
             }
 
@@ -226,12 +247,26 @@ public partial class UsuarioFormViewModel :
             Usuario nuevoUsuario = new()
             {
                 Nombre = Nombre.Trim(),
-                Correo = Correo.Trim(),
+                Correo = correoIngresado,
                 Rol = RolSeleccionado!,
                 Activo = true
             };
 
-            _servicio.AgregarUsuario(nuevoUsuario);
+            try
+            {
+                await _servicio.AgregarUsuarioAsync(
+                    nuevoUsuario);
+            }
+            catch (SQLiteException ex)
+                when (ex.Message.Contains(
+                    "UNIQUE",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                CorreoError =
+                    "Ya existe un usuario con este correo.";
+
+                return;
+            }
 
             await Shell.Current.DisplayAlertAsync(
                 "Registro exitoso",
@@ -245,7 +280,6 @@ public partial class UsuarioFormViewModel :
             "//usuarios/lista-usuarios");
     }
 
-    
     [RelayCommand]
     private async Task EliminarAsync()
     {
@@ -266,7 +300,8 @@ public partial class UsuarioFormViewModel :
         }
 
         bool eliminado =
-            _servicio.EliminarUsuario(_idEditando);
+            await _servicio.EliminarUsuarioAsync(
+                _idEditando);
 
         if (!eliminado)
         {
@@ -289,7 +324,6 @@ public partial class UsuarioFormViewModel :
             "//usuarios/lista-usuarios");
     }
 
-    
     [RelayCommand]
     private async Task CancelarAsync()
     {
@@ -299,7 +333,6 @@ public partial class UsuarioFormViewModel :
             "//usuarios/lista-usuarios");
     }
 
-    
     public void LimpiarFormulario()
     {
         Nombre = string.Empty;
@@ -309,7 +342,6 @@ public partial class UsuarioFormViewModel :
         LimpiarErrores();
     }
 
-    
     private void LimpiarErrores()
     {
         NombreError = string.Empty;

@@ -20,11 +20,9 @@ public partial class SolicitudFormViewModel :
 
     private int _idEditando;
 
-    
     public ObservableCollection<Usuario> UsuariosDisponibles
     { get; } = new();
 
-    
     public string[] TemasDisponibles { get; } =
     {
         "Información migratoria",
@@ -33,7 +31,6 @@ public partial class SolicitudFormViewModel :
         "Otra orientación"
     };
 
-    
     [ObservableProperty]
     private bool modoEditar;
 
@@ -41,7 +38,6 @@ public partial class SolicitudFormViewModel :
     private string tituloPagina =
         "Registrar solicitud de orientación";
 
-    
     [ObservableProperty]
     private Usuario? usuarioSeleccionado;
 
@@ -51,7 +47,6 @@ public partial class SolicitudFormViewModel :
     [ObservableProperty]
     private string descripcion = string.Empty;
 
-    
     [ObservableProperty]
     private string usuarioError = string.Empty;
 
@@ -61,8 +56,6 @@ public partial class SolicitudFormViewModel :
     [ObservableProperty]
     private string descripcionError = string.Empty;
 
-
-    
     partial void OnUsuarioSeleccionadoChanged(Usuario? value)
     {
         UsuarioError = string.Empty;
@@ -78,8 +71,6 @@ public partial class SolicitudFormViewModel :
         DescripcionError = string.Empty;
     }
 
-
-    
     public void CargarFormulario()
     {
         int? idSeleccionado =
@@ -99,7 +90,6 @@ public partial class SolicitudFormViewModel :
                     x => x.IdUsuario == idSeleccionado.Value);
         }
     }
-
 
     public void ApplyQueryAttributes(
         IDictionary<string, object> query)
@@ -123,8 +113,6 @@ public partial class SolicitudFormViewModel :
         PrepararNueva();
     }
 
-
-    
     private void CargarDesde(SolicitudOrientacion solicitud)
     {
         _idEditando = solicitud.IdSolicitud;
@@ -144,8 +132,6 @@ public partial class SolicitudFormViewModel :
         LimpiarErrores();
     }
 
-
-    
     private void PrepararNueva()
     {
         _idEditando = 0;
@@ -161,8 +147,6 @@ public partial class SolicitudFormViewModel :
         LimpiarErrores();
     }
 
-
-    
     private void LimpiarErrores()
     {
         UsuarioError = string.Empty;
@@ -170,8 +154,6 @@ public partial class SolicitudFormViewModel :
         DescripcionError = string.Empty;
     }
 
-
-    
     private bool ValidarFormulario()
     {
         LimpiarErrores();
@@ -204,11 +186,11 @@ public partial class SolicitudFormViewModel :
         }.All(string.IsNullOrEmpty);
     }
 
-
-    
     [RelayCommand]
     private async Task GuardarAsync()
     {
+        await _servicio.InicializarAsync();
+
         if (!ValidarFormulario())
         {
             return;
@@ -246,14 +228,19 @@ public partial class SolicitudFormViewModel :
 
         if (editar)
         {
-            if (!_servicio.ActualizarSolicitud(registro))
+            bool actualizado =
+                await _servicio.ActualizarSolicitudAsync(
+                    registro);
+
+            if (!actualizado)
             {
                 return;
             }
         }
         else
         {
-            _servicio.AgregarSolicitud(registro);
+            await _servicio.AgregarSolicitudAsync(
+                registro);
         }
 
         await Shell.Current.DisplayAlertAsync(
@@ -269,12 +256,10 @@ public partial class SolicitudFormViewModel :
             "//solicitudes/lista-solicitudes");
     }
 
-
-   
     [RelayCommand]
     private async Task EliminarAsync()
     {
-        if (!ModoEditar)
+        if (!ModoEditar || _idEditando <= 0)
         {
             return;
         }
@@ -290,7 +275,11 @@ public partial class SolicitudFormViewModel :
             return;
         }
 
-        if (!_servicio.EliminarSolicitud(_idEditando))
+        bool eliminado =
+            await _servicio.EliminarSolicitudAsync(
+                _idEditando);
+
+        if (!eliminado)
         {
             await Shell.Current.DisplayAlertAsync(
                 "No encontrada",
@@ -311,8 +300,6 @@ public partial class SolicitudFormViewModel :
             "//solicitudes/lista-solicitudes");
     }
 
-
- 
     [RelayCommand]
     private async Task CancelarAsync()
     {

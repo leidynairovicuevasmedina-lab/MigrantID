@@ -19,9 +19,11 @@ public partial class SolicitudesPage : ContentPage
             _servicio.Solicitudes;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        await _servicio.InicializarAsync();
 
         SolicitudesCollection.ItemsSource =
             _servicio.Solicitudes;
@@ -86,8 +88,11 @@ public partial class SolicitudesPage : ContentPage
             return;
         }
 
-        if (_servicio.EliminarSolicitud(
-            solicitud.IdSolicitud))
+        bool eliminado =
+            await _servicio.EliminarSolicitudAsync(
+                solicitud.IdSolicitud);
+
+        if (eliminado)
         {
             await DisplayAlertAsync(
                 "Solicitud eliminada",

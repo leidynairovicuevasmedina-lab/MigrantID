@@ -9,7 +9,7 @@
 
     <Grid
         Padding="20"
-        RowDefinitions="Auto,*,Auto"
+        RowDefinitions="Auto,Auto,*,Auto"
         RowSpacing="14">
 
         <VerticalStackLayout
@@ -21,14 +21,70 @@
                 Style="{StaticResource ListTitle}" />
 
             <Label
-                Text="Toca un documento para editarlo."
+                Text="Busca o filtra los documentos registrados."
                 Style="{StaticResource SubheaderLabel}" />
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Spacing="8">
+
+            <SearchBar
+                x:Name="BuscarBar"
+                Placeholder="Buscar por número de documento"
+                BackgroundColor="White"
+                TextColor="#173B57"
+                PlaceholderColor="#66788A"
+                TextChanged="OnBuscarTextChanged" />
+
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="10">
+
+                <Picker
+                    Grid.Column="0"
+                    Title="Tipo de documento"
+                    BackgroundColor="White"
+                    TextColor="#173B57"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="OnTipoSeleccionado">
+
+                    <Picker.Items>
+                        <x:String>Todos los tipos</x:String>
+                        <x:String>Pasaporte</x:String>
+                        <x:String>Documento de identidad (ID)</x:String>
+                        <x:String>Residencia temporal</x:String>
+                        <x:String>Residencia permanente</x:String>
+                        <x:String>Permiso de permanencia</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+                <Picker
+                    Grid.Column="1"
+                    Title="Estado"
+                    BackgroundColor="White"
+                    TextColor="#173B57"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="OnEstadoSeleccionado">
+
+                    <Picker.Items>
+                        <x:String>Todos los estados</x:String>
+                        <x:String>Vigente</x:String>
+                        <x:String>En revisión</x:String>
+                        <x:String>Vencido</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+            </Grid>
 
         </VerticalStackLayout>
 
         <CollectionView
             x:Name="DocumentosCollection"
-            Grid.Row="1"
+            Grid.Row="2"
             SelectionMode="Single"
             SelectionChanged="OnDocumentoSeleccionado">
 
@@ -41,15 +97,16 @@
                     VerticalOptions="Center">
 
                     <Label
-                        Text="No hay documentos registrados"
+                        Text="No hay documentos para mostrar"
                         FontSize="18"
                         FontAttributes="Bold"
-                        TextColor="Red"
+                        TextColor="#B42318"
                         HorizontalTextAlignment="Center" />
 
                     <Label
-                        Text="Agrega un documento para comenzar."
-                        Style="{StaticResource EmptyState}" />
+                        Text="Prueba otra búsqueda o agrega un documento."
+                        Style="{StaticResource EmptyState}"
+                        HorizontalTextAlignment="Center" />
 
                 </VerticalStackLayout>
 
@@ -103,6 +160,17 @@
                                        StringFormat='{0:dd/MM/yyyy}'}"
                                 FontSize="14"
                                 TextColor="#26465F" />
+
+                            <Label
+                                Text="Control de vencimiento"
+                                FontSize="12"
+                                TextColor="#66788A" />
+
+                            <Label
+                                Text="{Binding AlertaVencimiento}"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#A35A00" />
 
                             <Label
                                 Text="Estado del documento"
@@ -160,7 +228,7 @@
         </CollectionView>
 
         <Button
-            Grid.Row="2"
+            Grid.Row="3"
             Text="+ AGREGAR DOCUMENTO"
             Style="{StaticResource PrimaryButton}"
             Clicked="OnAgregarClicked" />

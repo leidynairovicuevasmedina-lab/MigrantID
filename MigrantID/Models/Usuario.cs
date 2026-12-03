@@ -1,16 +1,20 @@
 ﻿
-namespace MigrantID.Models
+using SQLite;
+
+namespace MigrantID.Models;
+
+[SQLite.Table("Usuarios")]
+public class Usuario
 {
-    public class Usuario
-    {
-        public int IdUsuario { get; set; }
+    [PrimaryKey, AutoIncrement]
+    public int IdUsuario { get; set; }
 
-        public string Nombre { get; set; } = string.Empty;
+    public string Nombre { get; set; } = string.Empty;
 
-        public string Correo { get; set; } = string.Empty;
+    [Unique]
+    public string Correo { get; set; } = string.Empty;
 
-        public string Rol { get; set; } = "Usuario";
+    public string Rol { get; set; } = "Usuario";
 
-        public bool Activo { get; set; } = true;
-    }
+    public bool Activo { get; set; } = true;
 }
